@@ -1,6 +1,6 @@
 Cocaine Knowledge Base
 ======================
 
-* The [Deployment](Deployment) manual.
+* The [Deployment](wiki/Deployment) manual.
 * [Application manifest](ApplicationManifest) overview.
 * Information about [driver types and configuration](Drivers).
