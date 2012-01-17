@@ -1,5 +1,5 @@
-Drivers
-=======
+Driver Types
+============
 
 Timers
 ------
