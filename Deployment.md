@@ -48,7 +48,7 @@ sudo brew install pkg-config
 sudo brew install boost cmake libev msgpack uriparser v8 zeromq
 ```
 
-In order to build the MongoDB C++ Drivers, you'll also need [SCons](http://www.scons.org/) build system:
+In order to build the MongoDB C++ Drivers, you'll also need the [SCons](http://www.scons.org/) build system:
 
 ```
 sudo brew install scons
