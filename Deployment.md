@@ -84,9 +84,11 @@ To start the Server with some kind of a basic configuration, use the following c
 
 ```
 cocained tcp://*:5000 --verbose \
-  --core:plugins <path where you have the language-support plugins installed> \
-  --storage:location <some writeable path to keep the runtime data>
+  --core:plugins /path/to/plugins \
+  --storage:location /path/to/storage
 ```
+
+This will start the server listening for RPC calls on all interfaces on port ```5000```, will look for language-support plugins in ```/path/to/plugins/```, and will keep the runtime data in ```/path/to/storage/default/```.
 
 Writing and Configuring an application
 ======================================
