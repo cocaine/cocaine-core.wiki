@@ -83,12 +83,12 @@ cocained --help
 To start the Server with some kind of a basic configuration, use the following command line:
 
 ```
-cocained tcp://*:5000 --verbose \
-  --core:plugins /path/to/plugins \
-  --storage:location /path/to/storage
+sudo cocained tcp://*:5000 --verbose \
+  --core:plugins /usr/local/lib/cocaine \
+  --storage:location /var/lib/cocaine
 ```
 
-This will start the server listening for RPC calls on all interfaces on port ```5000```, will look for language-support plugins in ```/path/to/plugins```, and will keep the runtime data in ```/path/to/storage/default```. All the information will go to the ```syslog```, so look there if something goes south.
+This will start the server listening for RPC calls on all interfaces on port ```5000```, will look for language-support plugins in ```/usr/local/lib/cocaine```, and will keep the runtime data in ```/var/lib/cocaine/default```. All the information will go to the ```syslog```, so look there if something goes south.
 
 Adapting and Configuring your Application
 =========================================
@@ -107,6 +107,7 @@ import zmq
 
 context = zmq.Context()
 socket = context.socket(zmq.REQ)
+socket.connect('tcp://localhost:5000')
 ```
 
 * Build the JSON-RPC query
