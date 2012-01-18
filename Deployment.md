@@ -74,13 +74,13 @@ If you have the dependencies installed in some non-standard places, you can spec
 Running the Server
 ==================
 
-Every possible command-line option is described in the built-in command line help, which you can check by typing the following command in your Terminal:
+Every possible command-line option is described in the built-in command line help, which you can see by typing the following command in your Terminal:
 
 ```
 cocained --help
 ```
 
-To start the Server with some kind of a basic configuration, use the following command line options:
+To start the Server with some kind of a basic configuration, use the following command line:
 
 ```
 cocained tcp://*:5000 --verbose \
