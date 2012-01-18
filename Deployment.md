@@ -90,15 +90,15 @@ cocained tcp://*:5000 --verbose \
 
 This will start the server listening for RPC calls on all interfaces on port ```5000```, will look for language-support plugins in ```/path/to/plugins```, and will keep the runtime data in ```/path/to/storage/default```. All the information will go to the ```syslog```, so look there if something goes wrong.
 
-Writing and Configuring an application
-======================================
+Adapting and Configuring your Application
+=========================================
 
 TBD.
 
-Adding an application
-=====================
+Running an Application
+======================
 
-In order for this application to come alive, you can either put the JSON manifest to the storage location specified in the command line (by default, it is __/var/lib/cocaine/instance/apps__), or dynamically push it into the server with the following easy steps:
+In order for this application to come alive, you can either put the JSON manifest to the storage location specified in the command line (by default, it is __/var/lib/cocaine/default/apps__), or dynamically push it into the server with the following easy steps:
 
 * Connect to the server managment socket (__tcp://*:5000__ by default)
 
