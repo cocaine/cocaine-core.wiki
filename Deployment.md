@@ -88,7 +88,7 @@ cocained tcp://*:5000 --verbose \
   --storage:location /path/to/storage
 ```
 
-This will start the server listening for RPC calls on all interfaces on port ```5000```, will look for language-support plugins in ```/path/to/plugins```, and will keep the runtime data in ```/path/to/storage/default```. All the information will go to the ```syslog```, so look there if something goes wrong.
+This will start the server listening for RPC calls on all interfaces on port ```5000```, will look for language-support plugins in ```/path/to/plugins```, and will keep the runtime data in ```/path/to/storage/default```. All the information will go to the ```syslog```, so look there if something goes south.
 
 Adapting and Configuring your Application
 =========================================
