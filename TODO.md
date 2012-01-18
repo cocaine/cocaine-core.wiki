@@ -1,7 +1,7 @@
 Future Plans
 ============
 
-* Configurable multi-destination logging, to allow the ```cocaine-core``` to be actually usable as a library.
+* Configurable [multi-destination logging](https://github.com/Kobolog/cocaine/issues?milestone=1), to allow the ```cocaine-core``` to be actually usable as a library.
 * Merge RPC messages and FSM events, as they are very similar and look like a waste of code and a source of entropy.
 * Drop the ```uriparser``` dependency. It's only used in plugins to parse the ```args``` string, so it should be rather simple to rewrite it without the library.
 * Do something useful with the ```cocaine-common/downloader```, make it usable or drop it altogether.
