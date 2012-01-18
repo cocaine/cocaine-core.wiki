@@ -1,4 +1,4 @@
-JSON-RPC Reference
+JSON-RPC reference
 ==================
 
 * Dynamically create engines
