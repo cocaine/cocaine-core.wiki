@@ -1,4 +1,4 @@
-Language support
+Language Support
 ================
 
 In order to run your application, your code should be compatible with the corresponding language support plugin interface. Usually, this takes no time, as these interfaces are pretty much straightforward and everything is already compatible.
