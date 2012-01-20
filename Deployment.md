@@ -144,7 +144,7 @@ TBD.
 Manifests
 ---------
 
-Manifest, simply said, is a description of your application. More information on manifests can be found on the [Application Manifests](wiki/ApplicationManifest) page.
+Manifest, simply said, is a description of your application. More information on manifests can be found on the [Application Manifests](ApplicationManifest) page.
 
 Running an Application
 ======================
