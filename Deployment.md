@@ -27,7 +27,7 @@ Linux
 
 Most of the dependencies can be pulled in with a single command:
 
-```
+```sh
 sudo apt-get install cmake libboost-thread-dev libboost-filesystem-dev libboost-program-options-dev \
 libzmq-dev libmsgpack-dev libev-dev liburiparser-dev libltdl-dev
 ```
@@ -43,14 +43,14 @@ Mac
 
 I recommend using [Homebrew](http://mxcl.github.com/homebrew/) to ease the installation of the required dependencies. In order to install all the required stuff (except MongoDB C++ Driver, sadly), type the following commands in your Terminal:
 
-```
+```sh
 sudo brew install pkg-config
 sudo brew install boost cmake libev msgpack uriparser v8 zeromq
 ```
 
 In order to build the MongoDB C++ Drivers, you'll also need the [SCons](http://www.scons.org/) build system:
 
-```
+```sh
 sudo brew install scons
 ```
 
@@ -61,7 +61,7 @@ Building and Installing the Cocaine
 
 As of now, you should have all the prerequisites in place already, so just pull the code from GitHub and build it:
 
-```
+```sh
 git clone git://github.com/Kobolog/cocaine.git
 cd cocaine
 cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=/usr/local
@@ -76,13 +76,13 @@ Running the Server
 
 Every possible command-line option is described in the built-in command line help, which you can see by typing the following command in your Terminal:
 
-```
+```sh
 cocained --help
 ```
 
 To start the Server with some kind of a basic configuration, use the following command line:
 
-```
+```sh
 sudo cocained tcp://*:5000 --verbose \
   --core:plugins /usr/local/lib/cocaine \
   --storage:location /var/lib/cocaine
@@ -109,7 +109,7 @@ The rules are:
 
 Let's take a look at a simple and useless Python code:
 
-```
+```python
 import datetime
 import json
 
