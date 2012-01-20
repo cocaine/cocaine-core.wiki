@@ -93,7 +93,58 @@ This will start the server listening for RPC calls on all interfaces on port ```
 Adapting and Configuring your Application
 =========================================
 
+First of all, your code should be compatible with the Cocaine interface. Usually, this takes no time, as that interface is pretty much straightforward and everything is already compatible.
+
+Plugin interfaces
+-----------------
+
+#### Python
+
+The Python plugin can run arbitrary callable objects, with or without parameters. Consequently, your code will need little to none changes in order to run under the Cocaine.
+
+The rules are:
+
+* Your callable can either accept no arguments, or a single argument, which will be a byte buffer.
+* Your callable should return an iterable or be a generator. Every value in the iterable will be sent back to the client as a separate chunk. The objects in the iterable should support the buffer interface. For example, string objects do.
+
+Let's take a look at a simple and useless Python code:
+
+```
+import datetime
+import json
+
+def function():
+    return str(datetime.datetime.now())
+
+def generator(args):
+    yield int(args) * 5
+    yield int(args) * 10
+    yield int(args) * 15
+
+class Object(object):
+    def __init__(self, args):
+        self.args = args
+
+    def __iter__(self):
+        yield json.dumps({
+            'length': len(self.args)
+        })
+```
+
+Any of the callables above can be used as the Cocaine methods without changes.
+
+#### Perl
+
 TBD.
+
+#### Javascript
+
+TBD.
+
+Manifests
+---------
+
+Manifest, simply said, is a description of your application. More information on manifests can be found on [Application Manifests](wiki/ApplicationManifest) page.
 
 Running an Application
 ======================
