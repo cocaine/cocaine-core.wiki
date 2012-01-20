@@ -23,9 +23,9 @@ def function():
     return str(datetime.datetime.now())
 
 def generator(args):
-    yield int(args) * 5
-    yield int(args) * 10
-    yield int(args) * 15
+    yield str(int(args) * 5)
+    yield str(int(args) * 10)
+    yield str(int(args) * 15)
 
 class Object(object):
     def __init__(self, args):
