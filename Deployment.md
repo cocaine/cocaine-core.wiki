@@ -98,7 +98,7 @@ First of all, your code should be compatible with the Cocaine interface. Usually
 Plugin interfaces
 -----------------
 
-#### Python
+### Python
 
 The Python plugin can run arbitrary callable objects, with or without parameters. Consequently, your code will need little to none changes in order to run under the Cocaine.
 
@@ -133,18 +133,18 @@ class Object(object):
 
 Any of the callables above can be used as the Cocaine methods without changes.
 
-#### Perl
+### Perl
 
 TBD.
 
-#### Javascript
+### Javascript
 
 TBD.
 
 Manifests
 ---------
 
-Manifest, simply said, is a description of your application. More information on manifests can be found on [Application Manifests](wiki/ApplicationManifest) page.
+Manifest, simply said, is a description of your application. More information on manifests can be found on the [Application Manifests](wiki/ApplicationManifest) page.
 
 Running an Application
 ======================
