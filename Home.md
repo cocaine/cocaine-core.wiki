@@ -1,4 +1,5 @@
-The Cocaine Compendium.
+The Cocaine Compendium
+======================
 
 * The [Deployment Guide](wiki/Deployment).
 * Information about [supported languages and language interfaces](wiki/LanguageSupport) to implement in your application to host it using the server.
