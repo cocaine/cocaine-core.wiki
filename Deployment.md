@@ -56,8 +56,8 @@ sudo brew install scons
 
 After that, simply follow the instructions on the [MongoDB Website](http://www.mongodb.org/pages/viewpage.action?pageId=133409).
 
-Building and Installing the Cocaine
-===================================
+Building and installing
+=======================
 
 As of now, you should have all the prerequisites in place already, so just pull the code from GitHub and build it:
 
@@ -95,7 +95,9 @@ Running an application
 
 In order for your application to come alive, you have to make sure that it is compatible with the corresponding language support plugin interface. Some information about the interfaces can be found on [Language Support](LanguageSupport) page.
 
-After that, you can either put the JSON manifest to the storage location specified in the command line (by default, it is __/var/lib/cocaine/default/apps__), or dynamically push it into the server with the following easy steps:
+Then, you should write an application manifest, which, simply said, is a description of your application configuration and architecture. More information on that matter is on [Application manifests](ApplicationManifest) page.
+
+After that, you can either put the manifest to the storage location specified in the command line (by default, it is __/var/lib/cocaine/default/apps__), or dynamically push it into the server via [JSON-RPC](RPC) mechanism with the following easy steps:
 
 * Connect to the server managment socket (__tcp://*:5000__ by default)
 
@@ -107,7 +109,7 @@ socket = context.socket(zmq.REQ)
 socket.connect('tcp://localhost:5000')
 ```
 
-* Build the [JSON-RPC](RPC) query
+* Build the query
 
 ```python
 query = {
@@ -126,4 +128,4 @@ socket.send_json(query)
 print socket.recv_json()
 ```
 
-* As a result, if the query is well-formed, all the specified apps __will be saved into the storage__ (which can be shared among multiple servers) to recover them on the next start. The engines for your apps will be started and you'll get the initial runtime information and statistics in the response.
+* As a result, all the specified apps __will be saved into the storage__ (which can be shared among multiple servers) to recover them on the next start. The engines for your apps will be started and you'll get the initial runtime information and statistics in the response.
