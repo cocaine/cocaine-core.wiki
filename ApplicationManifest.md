@@ -1,4 +1,4 @@
-Application manifest
+Application Manifest
 ====================
 
 I'll take a simple app manifest and describe each part of it in detail. Here's the manifest:
