@@ -100,7 +100,7 @@ Then, you should write an application manifest, which, simply said, is a descrip
 
 After that, you can either put the manifest to the storage location specified in the command line (by default, it is __/var/lib/cocaine/default/apps__), or dynamically push it into the server via [JSON-RPC](RPC) mechanism with the following easy steps:
 
-* Connect to the server managment socket (__tcp://*:5000__ by default)
+Connect to the server managment socket (__tcp://*:5000__ by default)
 
 ```python
 import zmq
@@ -110,7 +110,7 @@ socket = context.socket(zmq.REQ)
 socket.connect('tcp://localhost:5000')
 ```
 
-* Build the query
+Build the query
 
 ```python
 query = {
@@ -122,11 +122,11 @@ query = {
 }
 ```
 
-* Send it out and receive the response
+Send it out and receive the response
 
 ```python
 socket.send_json(query)
 print socket.recv_json()
 ```
 
-* As a result, all the specified apps __will be saved into the storage__ (which can be shared among multiple servers) to recover them on the next start. The engines for your apps will be started and you'll get the initial runtime information and statistics in the response.
+As a result, all the specified apps __will be saved into the storage__ (which can be shared among multiple servers) to recover them on the next start. The engines for your apps will be started and you'll get the initial runtime information and statistics in the response.
