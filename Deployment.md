@@ -6,6 +6,7 @@ Prerequisites
 
 Generally, you need to have some prerequisites installed to build the server, although some of them might be already bundled with your operating systems. These prerequisites are:
 
+* [CMake](http://cmake.org)
 * [Boost](http://boost.org/) >= 1.35
 * [ZeroMQ](https://github.com/zeromq/zeromq2-1/) 2.1
 * [MessagePack](http://msgpack.org/)
