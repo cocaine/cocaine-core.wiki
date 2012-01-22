@@ -98,9 +98,9 @@ In order for your application to come alive, you have to make sure that it is co
 
 Then, you should write an application manifest, which, simply said, is a description of your application configuration and architecture. More information on that matter is on [Application Manifests](ApplicationManifest) page.
 
-After that, you can either put the manifest to the storage location specified in the command line (by default, it is __/var/lib/cocaine/default/apps__), or dynamically push it into the server via [JSON-RPC](RPC) mechanism with the following easy steps:
+After that, you can either put the manifest to the storage location specified in the command line (by default, it is __/var/lib/cocaine/default/apps__), or dynamically push it into the server via [JSON-RPC](RPC) mechanism with the following easy steps.
 
-Connect to the server managment socket (__tcp://*:5000__ by default)
+Connect to the server managment socket (__tcp://*:5000__ by default):
 
 ```python
 import zmq
@@ -110,7 +110,7 @@ socket = context.socket(zmq.REQ)
 socket.connect('tcp://localhost:5000')
 ```
 
-Build the query
+Build the query:
 
 ```python
 query = {
@@ -122,7 +122,7 @@ query = {
 }
 ```
 
-Send it out and receive the response
+Send it out and receive the response:
 
 ```python
 socket.send_json(query)
