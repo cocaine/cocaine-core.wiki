@@ -11,15 +11,14 @@ Generally, you need to have some prerequisites installed to build the server, al
 * [ZeroMQ](https://github.com/zeromq/zeromq2-1/) 2.1
 * [MessagePack](http://msgpack.org/)
 * [libev](http://software.schmorp.de/pkg/libev.html)
-* [URI Parser](http://uriparser.sourceforge.net)
-* [MongoDB C++ Driver](http://www.mongodb.org/pages/viewpage.action?pageId=133409)
 * [libtool](http://www.gnu.org/software/libtool/)
 
-Also, you'll need some additional dependencies to build the language support plugins:
+Also, you'll need some additional dependencies to build the optional modules:
 
-* [Python development headers](http://www.python.org/download/) for the Python plugin.
-* [V8 development headers](http://code.google.com/p/v8/) for the Javascript plugin.
-* [Perl development headers](http://www.perl.org/get.html) for the Perl plugin.
+* [MongoDB C++ Driver](http://www.mongodb.org/pages/viewpage.action?pageId=133409)
+* [Python development headers](http://www.python.org/download/) for the Python module.
+* [V8 development headers](http://code.google.com/p/v8/) for the Javascript module.
+* [Perl development headers](http://www.perl.org/get.html) for the Perl module.
 
 Linux
 -----
@@ -30,7 +29,7 @@ Most of the dependencies can be pulled in with a single command:
 
 ```sh
 sudo apt-get install cmake libboost-thread-dev libboost-filesystem-dev libboost-program-options-dev \
-libzmq-dev libmsgpack-dev libev-dev liburiparser-dev libltdl-dev
+libzmq-dev libmsgpack-dev libev-dev libltdl-dev
 ```
 
 As far as I know, MongoDB C++ Driver is not included in the default repositories for Ubuntu or Debian, so you have to manually build and install it. There're instructions in place at the [MongoDB Website](http://www.mongodb.org/pages/viewpage.action?pageId=133409) on that matter.
@@ -46,7 +45,7 @@ I recommend using [Homebrew](http://mxcl.github.com/homebrew/) to ease the insta
 
 ```sh
 sudo brew install pkg-config
-sudo brew install boost cmake libev msgpack uriparser v8 zeromq
+sudo brew install boost cmake libev msgpack v8 zeromq
 ```
 
 In order to build the MongoDB C++ Drivers, you'll also need the [SCons](http://www.scons.org/) build system:
@@ -85,22 +84,22 @@ To start the Server with some kind of a basic configuration, use the following c
 
 ```sh
 sudo cocained tcp://*:5000 --verbose \
-  --core:plugins /usr/local/lib/cocaine \
-  --storage:location /var/lib/cocaine
+  --core:modules /usr/local/lib/cocaine \
+  --storage:uri /var/lib/cocaine
 ```
 
-This will start the server listening for RPC calls on all interfaces on port ```5000```, will look for language-support plugins in ```/usr/local/lib/cocaine```, and will keep the runtime data in ```/var/lib/cocaine/default```. All the information will go to the ```syslog```, so look there if something goes south.
+This will start the server listening for RPC calls on all interfaces on port ```5000```, will look for modules in ```/usr/local/lib/cocaine```, and will keep the runtime data in ```/var/lib/cocaine/default```. All the information will go to the ```syslog```, so look there if something goes south.
 
 Running an application
 ======================
 
-In order for your application to come alive, you have to make sure that it is compatible with the corresponding language support plugin interface. Some information about the interfaces can be found on [Language Support](LanguageSupport) page.
+In order for your application to come alive, you have to make sure that it is compatible with the corresponding language support module interface. Some information about the interfaces can be found on [Language Support](LanguageSupport) page.
 
 Then, you should write an application manifest, which, simply said, is a description of your application configuration and architecture. More information on that matter is on [Application Manifests](ApplicationManifest) page.
 
 After that, you can either put the manifest to the storage location specified in the command line (by default, it is __/var/lib/cocaine/default/apps__), or dynamically push it into the server via [JSON-RPC](RPC) mechanism with the following easy steps.
 
-Connect to the server managment socket (__tcp://*:5000__ by default):
+Connect to the server management socket (__tcp://*:5000__ by default):
 
 ```python
 import zmq
