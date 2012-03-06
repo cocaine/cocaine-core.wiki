@@ -16,7 +16,7 @@ Native Server and Sink
 
 TBD.
 
-Pure ZeroMQ Server and Sink
+ZeroMQ Server and Sink
 ---------------------------
 
 TBD.
