@@ -11,7 +11,7 @@ The Python plugin can run arbitrary callable objects, with or without parameters
 The rules are:
 
 * Your callable can either accept no arguments, or a single argument, which will be a byte buffer.
-* Your callable should return an iterable or be a generator. Every value in the iterable will be sent back to the client as a separate chunk. The objects in the iterable should support the buffer interface. For example, string objects do.
+* Your callable should return an iterable, be a generator or return nothing at all. Every value in the iterable will be sent back to the client as a separate chunk. The objects in the iterable should support the buffer interface. For example, string objects do.
 
 Let's take a look at a simple and useless Python code:
 
