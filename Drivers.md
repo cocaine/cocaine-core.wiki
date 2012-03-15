@@ -17,7 +17,7 @@ The `filesystem-monitor` will watch for changes in the specified path in the bes
 
 ### Arguments
 
-* `path`, string - filesystem location to watch, without trailing slash.
+* `path`, string - filesystem location to watch.
 
 Native Server and Sink
 ----------------------
@@ -31,10 +31,10 @@ The `zeromq-server` and `zeromq-sink` will listen on the specified port for requ
 
 ### Request format
 
-No magic here, send your messages the normal way you do when using ZeroMQ. The only feature is that if you send a multipart message, it will be treated as a bulk request, spawning a new job for every message part.
+No magic here, send your messages the normal way you do when using ZeroMQ. The only feature is that if you send a multipart message, it will be treated as a bulk request, triggering a new job for every message part.
 
 ### Arguments
 
 * `endpoint`, string - ZeroMQ-specific connection string, for example, `tcp://*:6000` or `ipc:///var/run/sink`.
-* `backlog`, positive number - maximum number of outstanding connections waiting to be accepted on the socket. Default value is `1000`.
+* `backlog`, positive integer - maximum number of outstanding connections waiting to be accepted on the socket. Default value is `1000`.
 * `linger`, milliseconds - how much time to wait on server termination for the outstanding responses to be sent to the clients. Default value is `0`, which means that all the outstanding responses should be dropped immediately.
