@@ -4,7 +4,7 @@ Driver Types
 Timers
 ------
 
-There're two types of timers available — simple `recurring-timer` and `drifting-timer`. The only difference is that the drifting timer will not start another job if the previous one is not yet complete, even though the time is right.
+There're two simple types of timers available for now — `recurring-timer` and `drifting-timer`. The only difference is that the drifting timer will not start another job if the previous one is not yet completed, even though the time is right.
 
 ### Arguments
 
