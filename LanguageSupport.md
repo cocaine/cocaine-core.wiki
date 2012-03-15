@@ -6,12 +6,12 @@ In order to run your application, your code should be compatible with the corres
 Python
 ------
 
-The Python plugin can run arbitrary callable objects, with or without parameters. Consequently, your code will need little to none changes in order to run under the Cocaine.
+The Python plugin can run arbitrary callable objects. Consequently, your code will need little to none changes in order to run under the Cocaine.
 
 The rules are:
 
-* Your callable can either accept no arguments, or a single argument, which will be a byte buffer.
-* Your callable should return an iterable, be a generator or return nothing at all. Every value in the iterable will be sent back to the client as a separate chunk. The objects in the iterable should support the buffer interface. For example, string objects do.
+* Your callable should accept one argument, which will be a file-like I/O object.
+* If you want to return something, write it to the I/O object. Anything returned from your callable will be discarded.
 
 Let's take a look at a simple and useless Python code:
 
@@ -19,25 +19,24 @@ Let's take a look at a simple and useless Python code:
 import datetime
 import json
 
-def function():
-    return str(datetime.datetime.now())
+def function(io):
+    json.dump({"now": str(datetime.datetime.now())}, io)
 
-def generator(args):
-    yield str(int(args) * 5)
-    yield str(int(args) * 10)
-    yield str(int(args) * 15)
+def generator(io):
+    value = int(io.read())
+
+    io.write(str(value * 10))
+    io.write(str(value * 15))
+    io.write(str(value * 42))
+
+    return "discard it"
 
 class Object(object):
-    def __init__(self, args):
-        self.args = args
-
-    def __iter__(self):
-        yield json.dumps({
-            'length': len(self.args)
-        })
+    def __init__(self, io):
+        json.dump({"length": len(io.read())}, io)
 ```
 
-Any of the callables above can be used as the Cocaine methods without changes.
+Any of the callables above can be used as Cocaine methods.
 
 Perl
 ----
