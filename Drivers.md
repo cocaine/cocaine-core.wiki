@@ -27,7 +27,7 @@ TBD.
 ZeroMQ Server and Sink
 ---------------------------
 
-The `zeromq-server` and `zeromq-sink` will listen on the specified port for requests and trigger new jobs, pushing the received data into the slaves. The difference between server and sink is that sink doesn't send any responses back to the clients, so it's a good way to build pipelines.
+The `zeromq-server` and `zeromq-sink` will listen on the specified port for requests and trigger new jobs, pushing the received data into the slaves. The difference between server and sink is that sink doesn't send any responses back to the clients or even imply their presence, so it's a good way to build pipelines.
 
 ### Request format
 
