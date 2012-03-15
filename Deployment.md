@@ -88,7 +88,7 @@ sudo cocained tcp://*:5000 --verbose \
   --storage:uri /var/lib/cocaine
 ```
 
-This will start the server listening for RPC calls on all interfaces on port ```5000```, will look for modules in ```/usr/local/lib/cocaine```, and will keep the runtime data in ```/var/lib/cocaine/default```. All the information will go to the ```syslog```, so look there if something goes south.
+This will start the server listening for RPC calls on all interfaces on port ```5000```, will look for modules in ```/usr/local/lib/cocaine```, and will keep the runtime data in ```/var/lib/cocaine```. All the information will go to the ```syslog```, so look there if something goes south.
 
 Running an application
 ======================
@@ -97,7 +97,7 @@ In order for your application to come alive, you have to make sure that it is co
 
 Then, you should write an application manifest, which, simply said, is a description of your application configuration and architecture. More information on that matter is on [Application Manifests](ApplicationManifest) page.
 
-After that, you can either put the manifest to the storage location specified in the command line (by default, it is __/var/lib/cocaine/default/apps__), or dynamically push it into the server via [JSON-RPC](RPC) mechanism with the following easy steps.
+After that, you can either put the manifest to the storage location specified in the command line (by default, it is __/var/lib/cocaine/apps__), or dynamically push it into the server via [JSON-RPC](RPC) mechanism with the following easy steps.
 
 Connect to the server management socket (__tcp://*:5000__ by default):
 
