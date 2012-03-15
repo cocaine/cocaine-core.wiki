@@ -13,7 +13,11 @@ There're two simple types of timers available for now — `recurring-timer` and 
 Filesystem Monitor
 ------------------
 
-TBD.
+The `filesystem-monitor` will watch for changes in the specified path in the best possible way on your platform and trigger the job when such changes happen (new or deleted file, file changes, etc.)
+
+### Arguments
+
+* `path`, string - filesystem location to watch, without trailing slash.
 
 Native Server and Sink
 ----------------------
