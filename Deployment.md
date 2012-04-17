@@ -56,6 +56,8 @@ sudo brew install scons
 
 After that, simply follow the instructions on the [MongoDB Website](http://www.mongodb.org/pages/viewpage.action?pageId=133409).
 
+Cocaine daemon requires presence of folder /var/run/cocaine with read and write access. 
+
 Building and installing
 =======================
 
