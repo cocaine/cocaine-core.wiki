@@ -35,6 +35,6 @@ No magic here, send your messages the normal way you do when using ZeroMQ. The o
 
 ### Arguments
 
-* `endpoint`, string - ZeroMQ-specific connection string, for example, `tcp://*:6000` or `ipc:///var/run/sink`.
+* `endpoint`, string - ZeroMQ-specific connection string, for example, `tcp://*:6000` or `ipc:///var/run/sink`. If omitted, the server will assign an endpoint automatically.
 * `backlog`, positive integer - maximum number of outstanding connections waiting to be accepted on the socket. Default value is `1000`.
 * `linger`, milliseconds - how much time to wait on server termination for the outstanding responses to be sent to the clients. Default value is `0`, which means that all the outstanding responses should be dropped immediately.
