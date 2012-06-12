@@ -64,7 +64,7 @@ Building and installing
 As of now, you should have all the prerequisites in place already, so just pull the code from GitHub and build it:
 
 ```sh
-git clone git://github.com/Kobolog/cocaine.git
+git clone git://github.com/cocaine/cocaine-core.git
 cd cocaine
 cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=/usr/local
 make
@@ -85,12 +85,36 @@ cocained --help
 To start the Server with some kind of a basic configuration, use the following command line:
 
 ```sh
-sudo cocained tcp://*:5000 --verbose \
-  --core:modules /usr/local/lib/cocaine \
-  --storage:uri /var/lib/cocaine
+sudo cocained tcp://*:5000 --verbose
 ```
 
-This will start the server listening for RPC calls on all interfaces on port ```5000```, will look for modules in ```/usr/local/lib/cocaine```, and will keep the runtime data in ```/var/lib/cocaine```. All the information will go to the ```syslog```, so look there if something goes south.
+This will start the server listening for RPC calls on all interfaces on port ```5000```, using the default configuration file location of ```/etc/cocaine/default.json```. All the information will go to the ```syslog```, so look there if something goes south.
+
+The default config is something like this:
+
+```python
+{
+    "paths": {
+        "plugins": "/usr/lib/cocaine",
+        "ipc": "/var/run/cocaine",
+        "spool": "/var/spool/cocaine"
+    },
+    "storages": {
+        "core": {
+            "type": "files",
+            "args": {
+                "path": "/var/lib/cocaine"
+            }
+        },
+        "core:cache": {
+            "type": "files",
+            "args": {
+                "path": "/var/cache/cocaine"
+            }
+        }
+    }
+}
+```
 
 Running an application
 ======================
@@ -99,35 +123,4 @@ In order for your application to come alive, you have to make sure that it is co
 
 Then, you should write an application manifest, which, simply said, is a description of your application configuration and architecture. More information on that matter is on [Application Manifests](ApplicationManifest) page.
 
-After that, you can either put the manifest to the storage location specified in the command line (by default, it is __/var/lib/cocaine/apps__), or dynamically push it into the server via [JSON-RPC](RPC) mechanism with the following easy steps.
-
-Connect to the server management socket (__tcp://*:5000__ by default):
-
-```python
-import zmq
-
-context = zmq.Context()
-socket = context.socket(zmq.REQ)
-socket.connect('tcp://localhost:5000')
-```
-
-Build the query:
-
-```python
-query = {
-    "version": 2,
-    "action": "create",
-    "apps": {
-        "my-app": <manifest>
-    }
-}
-```
-
-Send it out and receive the response:
-
-```python
-socket.send_json(query)
-print socket.recv_json()
-```
-
-As a result, all the specified apps __will be saved into the storage__ (which can be shared among multiple servers) to recover them on the next start. The engines for your apps will be started and you'll get the initial runtime information and statistics in the response.
+After that, use the bundled ```cocaine-deploy``` tool to deploy the application to the configured storage. The tool has comprehensive command-line help, so I guess there won't be any problems with that.
