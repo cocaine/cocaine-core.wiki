@@ -6,4 +6,3 @@ The Cocaine Compendium
 * An overview of different [driver types](wiki/Drivers) supported by the server. Drivers are those little magical things that feed events and requests into the app and process the results. 
 * An introduction to [app manifests](wiki/ApplicationManifest) - descriptions of your apps telling the server how to handle it.
 * [JSON-RPC Reference](wiki/RPC), a secure way to control the server remotely.
-* [Future Plans](wiki/TODO).
