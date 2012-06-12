@@ -65,8 +65,8 @@ As of now, you should have all the prerequisites in place already, so just pull 
 
 ```sh
 git clone git://github.com/cocaine/cocaine-core.git
-cd cocaine
-cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=/usr/local
+cd cocaine-core
+cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=/usr/local -DELLIPTICS=NO -DMONGO=NO
 make
 sudo make install
 ```
@@ -88,9 +88,9 @@ To start the Server with some kind of a basic configuration, use the following c
 sudo cocained tcp://*:5000 --verbose
 ```
 
-This will start the server listening for RPC calls on all interfaces on port ```5000```, using the default configuration file location of ```/etc/cocaine/default.json```. All the information will go to the ```syslog```, so look there if something goes south.
+This will start the server listening for RPC calls on all interfaces on port ```5000```, using the default configuration file located in ```/etc/cocaine/default.json```. All the information will go to the ```syslog```, so look there if something goes south.
 
-The default config is something like this:
+The default configuration file should look somewhat like this:
 
 ```python
 {
