@@ -116,11 +116,11 @@ The default configuration file should look somewhat like this:
 }
 ```
 
-Running an application
-======================
+Running an app
+==============
 
-In order for your application to come alive, you have to make sure that it is compatible with the corresponding language support module interface. Some information about the interfaces can be found on [Language Support](LanguageSupport) page.
+In order for your app to come alive, you have to make sure that it is compatible with the corresponding language support module interface. Some information about the interfaces can be found on [Language Support](LanguageSupport) page.
 
-Then, you should write an application manifest, which, simply said, is a description of your application configuration and architecture. More information on that matter is on [Application Manifests](ApplicationManifest) page.
+Then, you should write an app manifest, which, simply said, is a description of your app configuration and architecture. More information on that matter is on [App Manifests](ApplicationManifest) page.
 
-After that, use the bundled ```cocaine-deploy``` tool to deploy the application to the configured storage. The tool has comprehensive command-line help, so I guess there won't be any problems with that.
+After that, use the bundled ```cocaine-deploy``` tool to deploy the app to the configured storage. The tool has comprehensive command-line help, so I guess there won't be any problems with that.
