@@ -1,17 +1,17 @@
 JSON-RPC Reference
 ==================
 
-* Dynamically create engines
+* Dynamically start apps
 
 ```python
 query = {
     "version": 2,
     "action": "create"
-    "apps": { ... }
+    "apps": [ ... ]
 }
 ```
 
-* Dynamically destroy engines
+* Dynamically stop apps
 
 ```python
 query = {
@@ -21,7 +21,7 @@ query = {
 }
 ```
 
-* Dynamically reload engines
+* Dynamically reload apps
 
 ```python
 query = {
