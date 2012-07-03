@@ -94,6 +94,7 @@ The default configuration file should look somewhat like this:
 
 ```python
 {
+    "version": 1,
     "paths": {
         "plugins": "/usr/lib/cocaine",
         "ipc": "/var/run/cocaine",
