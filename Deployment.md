@@ -8,7 +8,7 @@ Generally, you need to have some prerequisites installed to build the server, al
 
 * [CMake](http://cmake.org)
 * [Boost](http://boost.org/) >= 1.35
-* [ZeroMQ](https://github.com/zeromq/zeromq2-1/) 2.1
+* [ZeroMQ](https://github.com/zeromq/zeromq2-2/) 2.2
 * [MessagePack](http://msgpack.org/)
 * [libev](http://software.schmorp.de/pkg/libev.html)
 * [libtool](http://www.gnu.org/software/libtool/)
@@ -44,14 +44,14 @@ Mac
 I recommend using [Homebrew](http://mxcl.github.com/homebrew/) to ease the installation of the required dependencies. In order to install all the required stuff (except MongoDB C++ Driver, sadly), type the following commands in your Terminal:
 
 ```sh
-sudo brew install pkg-config
-sudo brew install boost cmake libev msgpack v8 zeromq
+brew install pkg-config
+brew install boost cmake libev msgpack v8 zeromq
 ```
 
 In order to build the MongoDB C++ Drivers, you'll also need the [SCons](http://www.scons.org/) build system:
 
 ```sh
-sudo brew install scons
+brew install scons
 ```
 
 After that, simply follow the instructions on the [MongoDB Website](http://www.mongodb.org/pages/viewpage.action?pageId=133409).
