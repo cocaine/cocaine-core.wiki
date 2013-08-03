@@ -3,7 +3,7 @@ The Cocaine Developer Compendium
 
 * Cluster [Architecture](wiki/architecture)
 * Protocol [Specifications](wiki/protocol)
-* API [Requirements](wiki/requirements)
+* Framework API [Requirements](wiki/requirements)
 
 User's Manual
 -------------
