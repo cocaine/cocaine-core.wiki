@@ -34,7 +34,7 @@ So, a client should perform the following steps to connect to the requested serv
   - Receive a ``Choke`` message indicating that the request has been completed.
   - Connect to the specified endpoint.
 
-Services can stack protocols. For example, the Elliptics service implements both the generic storage protocol and its own specific protocol, which means that a client requesting storage service can be routed to the Elliptics service instance. That's fine, because stacking allows the client to work with the Elliptics instance without even knowing the service-specific protocol details — protocol messages have the same %%SlotID%%s no matter what service implement the given protocol and whether it uses protocol stacking or not.
+Services can stack protocols. For example, the Elliptics service implements both the generic storage protocol and its own specific protocol, which means that a client requesting storage service can be routed to the Elliptics service instance. That's fine, because stacking allows the client to work with the Elliptics instance without even knowing the service-specific protocol details — protocol messages have the same ``SlotID``s no matter what service implement the given protocol and whether it uses protocol stacking or not.
 
 Gateway
 -------
