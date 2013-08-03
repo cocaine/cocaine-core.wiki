@@ -1,6 +1,11 @@
-The Cocaine Compendium
-======================
+The Cocaine Developer Compendium
+--------------------------------
 
-* [Architecture](wiki/architecture)
-* [Protocol Specifications](wiki/protocol)
-* [API Requirements](wiki/requirements)
+* Cluster [Architecture](wiki/architecture)
+* Protocol [Specifications](wiki/protocol)
+* API [Requirements](wiki/requirements)
+
+User's Manual
+-------------
+
+* App [Manifests](wiki/manifest) and [Profiles](wiki/profile)
