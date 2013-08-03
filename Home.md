@@ -1,11 +1,11 @@
 The Cocaine Developer Compendium
 --------------------------------
 
-* Cluster [Architecture](wiki/architecture)
-* Protocol [Specifications](wiki/protocol)
-* Framework API [Requirements](wiki/requirements)
+* Overview of the [cluster architecture](wiki/architecture)
+* Slave [protocol specifications](wiki/protocol)
+* Client framework [API requirements](wiki/requirements)
 
 User's Manual
 -------------
 
-* App [Manifests](wiki/manifest) and [Profiles](wiki/profile)
+* App [manifests](wiki/manifest) and [profiles](wiki/profile)
