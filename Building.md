@@ -3,6 +3,15 @@ Overview
 
 This page describes how to build Cocaine Core from sources. Cocaine Core is the server runtime for the Cocaine Platform, which is meant to be running on every backend and aggregating node of the cluster. Its job is to provision and run your apps, to provide infrastructure services, like logging or storage, and to configure cloud access gateways so that clients could use it without knowing the cloud topology.
 
+Submodules
+----------
+
+We use Git Submodules for some of our dependencies, so cloning the repository is not enough. You have to pull in the submodules too, using the following command:
+
+    git submodule update --init
+
+This command has to be used while in the root of the cloned repository. For Cocaine Core, it'll pull in the [backward-cpp](https://github.com/bombela/backward-cpp) sources - a beautiful stacktrace pretty printer.
+
 Prerequisites
 -------------
 
