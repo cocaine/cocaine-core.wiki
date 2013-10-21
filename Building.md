@@ -13,6 +13,9 @@ First of all, we'll need a couple of build dependencies. There's an easy way to 
     sudo apt-get install equivs devscripts
     sudo mk-build-deps -ir
 
+Building
+--------
+
 Now that we have all the build dependencies in place, we can try to build the runtime:
 
     mkdir build && cd build
