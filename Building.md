@@ -30,5 +30,6 @@ Now that we have all the build dependencies in place, we can try to build the ru
     mkdir build && cd build
     cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=/usr/local ..
     make -j$(grep -c 'processor' /proc/cpuinfo)
+    sudo make install
 
 If everything's okay, you'll see some fancy green-colored output from CMake telling you that now you have your own cloud platform server ready to go. There's a default configuration file in `debian/cocaine-runtime.conf`, which should be good enough to actually start it for the first time: it's configured to keep its stuff in `/var/{cache,lib,run,spool}/cocaine` and write logs to `syslog`.
