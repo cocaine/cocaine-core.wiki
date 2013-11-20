@@ -17,12 +17,21 @@ Code Snippet
 ------------
 
 ```c++
+#include "disassemble.hpp"
+
+#include <memory>
+#include <vector>
+
+#include <boost/assert.hpp>
+
 namespace cocaine { namespace nested {
 
 template<class T>
 class weapon_parts {
-    // Type template names lack '_t' postfix, because such names don't
-    // refer to a type.
+    // Type template names lack '_t' postfix, because such names don't refer
+    // to a type, however typedefs (but not template aliases) should have it
+    // appended to them.
+    typedef weapon_parts<void> void_parts_t;
 };
 
 class plasma_rifle_t {
@@ -46,7 +55,7 @@ public:
     {
         void
         sell() {
-            assert(false, "selling firearms is a bad idea, man!"); 
+            BOOST_ASSERT_MSG(false, "selling firearms is a bad idea, man!"); 
         }
     };
 
