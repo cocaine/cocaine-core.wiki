@@ -3,6 +3,8 @@ Overview
 
 If you are planning to submit a pull request or write a plugin for Cocaine, then you should follow our codestyle. Instead of explaining it bit by bit, I'll just paste a code snippet here, which covers most of the code entities a developer will ever need.
 
+We use spaces, tab width is 4 spaces. We stick to a soft line wrap at 100 character mark, and a hard line wrap at 120.
+
 C++11
 -----
 
