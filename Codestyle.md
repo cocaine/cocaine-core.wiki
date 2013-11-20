@@ -46,7 +46,7 @@ public:
         target.prepare_to_die();
     }
 
-    template<typename... Ts>
+    template<typename... T>
     void
     burn_all_humans(T&&... humans) {
         // ...
