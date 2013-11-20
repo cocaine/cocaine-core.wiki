@@ -1,0 +1,66 @@
+Overview
+--------
+
+If you are planning to submit a pull request or write a plugin for Cocaine, then you should follow our codestyle. Instead of explaining it bit by bit, I'll just paste a code snippet here, which covers most of the code entities a developer will ever need.
+
+We use C++11 features, but our bottom level support for compilers and toolchains is GCC 4.4 on Ubuntu Lucid, so consult with [C++11 support in GCC](http://gcc.gnu.org/projects/cxx0x.html) page first to find out if the feature you want to use is supported in our environments.
+
+Also, note that we try to stick to STL. Boost header-only libraries are allowed when necessary, but additional dependencies are very unlikely to be accepted into the project.
+
+Code Snippet
+------------
+
+```c++
+namespace cocaine { namespace nested {
+
+template<class T>
+class weapon_parts {
+    // Type template names lack '_t' postfix, because such names don't
+    // refer to a type.
+};
+
+class plasma_rifle_t {
+    std::unique_ptr<ammo_t> ammo;
+
+public:
+    template<typename T>
+    void
+    take_aim_at(const T& target) const {
+        target.prepare_to_die();
+    }
+
+    template<typename... Ts>
+    void
+    burn_all_humans(T&&... humans) {
+        // ...
+    }
+
+    struct part_t:
+        public weapon_parts<plasma_rifle_t>
+    {
+        void
+        sell() {
+            assert(false, "selling firearms is a bad idea, man!"); 
+        }
+    };
+
+    virtual
+    std::vector<part_t>
+    disassemble() {
+        return aux::disassemble_impl<part_t>::apply(*this);
+    }
+
+    plasma_rifle_t(uint32_t ammo_):
+        ammo(ammo_)
+    { }
+
+public:
+    static inline
+    int
+    model_number() {
+        return 271828;
+    }
+};
+
+}} // namespace cocaine::nested
+```
