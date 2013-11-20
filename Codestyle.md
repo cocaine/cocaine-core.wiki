@@ -3,7 +3,13 @@ Overview
 
 If you are planning to submit a pull request or write a plugin for Cocaine, then you should follow our codestyle. Instead of explaining it bit by bit, I'll just paste a code snippet here, which covers most of the code entities a developer will ever need.
 
+C++11
+-----
+
 We use C++11 features, but our bottom level support for compilers and toolchains is GCC 4.4 on Ubuntu Lucid, so consult with [C++11 support in GCC](http://gcc.gnu.org/projects/cxx0x.html) page first to find out if the feature you want to use is supported in our environments.
+
+External dependencies
+---------------------
 
 Also, note that we try to stick to STL. Boost header-only libraries are allowed when necessary, but additional dependencies are very unlikely to be accepted into the project.
 
