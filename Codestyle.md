@@ -11,7 +11,7 @@ We use C++11 features, but our bottom level support for compilers and toolchains
 External dependencies
 ---------------------
 
-Also, note that we try to stick to STL. Boost header-only libraries are allowed when necessary, but additional dependencies are very unlikely to be accepted into the project.
+We try to stick to STL. Boost header-only libraries are allowed when necessary, but additional dependencies are very unlikely to be accepted into the project.
 
 Code Snippet
 ------------
