@@ -36,7 +36,7 @@ When a remote server yields a new response chunk, it's returned with a Chunk mes
     Port          ::= <Number>
     Endpoint      ::= (<Address>, <Port>)
     Version       ::= <Number>
-    DispatchGraph ::= {<SlotID> => (<String>, <DispatchGraph>) [, <SlotID> => (<String>, <DispatchGraph>)]...}
+    DispatchGraph ::= {<SlotID> => (<String>, <DispatchGraph>, <DispatchGraph>) [, <SlotID> => (<String>, <DispatchGraph>, <DispatchGraph>)]...}
 
     Response      ::= (<Endpoint>, <Version>, <DispatchGraph>)
 
@@ -52,7 +52,7 @@ Example
 For example, if we want to resolve a local Logging service, it would be something like that on the wire:
 
     -> (0, 1, ("logging"))
-    <- (0, 1, (("localhost", 12345), 1, {0 => ("emit", {})}))
+    <- (0, 1, (("localhost", 12345), 1, {0 => ("emit", {}, {0 => ("chunk", nil, {}), 1 => ("error", nil, {}), 2 => ("choke", nil, {})})}))
     <- (2, 1, ())
 
-That means that the Logging service can be reached at port 12345 locally, its protocol version is 1, and it has one slot number 0, which maps to a method named 'emit', which protocol transition is empty (but that's another story).
+That means that the Logging service can be reached at port 12345 locally, its protocol version is 1, and it has one slot number 0, which maps to a method named 'emit', which protocol transition is empty and drain type is a stream (but that's another story).
