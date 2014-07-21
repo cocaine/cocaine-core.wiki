@@ -14,7 +14,7 @@ Each connection between a client and a service is multiplexed using ``ChannelID`
   - A client connects to some service and picks any channel at random (for example, channel #1), because all of them are not used in the beginning. Initially the service side of a channel dispatches the service-specific protocol, and the client side dispatches the streaming protocol.
   - The client sends a message tagged with the chosen ``ChannelID`` in order to call one of the service's methods.  That indicates the start of a session.
   - The service switches its side of the channel to the null protocol, so that the client couldn't call some other method in the same channel while the service processes you request.
-  - The client starts to receive the streaming protocol messages with the service response.
+  - The client starts to receive the streaming protocol ``Chunk`` messages with the service response.
   - In the end, the service sends a ``Choke`` message to indicate that the session has been completed and switches its side of the channel back to the service-specific protocol.
   - If that was the only request, the client disconnects.
 
@@ -30,9 +30,9 @@ In order to enable those services to receive and send messages over the network,
 So, a client should perform the following steps to connect to the requested service:
   - Connect to service locator on a well-known port.
   - Send a ``Resolve`` message with the name of the required service using any channel.
-  - Receive a ``Chunk`` message with the information about the service endpoint, its protocol version and its dispatch map (which is a mapping of message numbers to method names).
+  - Receive a ``Chunk`` message with the information about the service endpoint, its protocol version and its dispatch maps (which is a mapping of message numbers to method names).
   - Receive a ``Choke`` message indicating that the request has been completed.
-  - Connect to the specified endpoint.
+  - Connect to the specified endpoint and work with the requested service.
 
 Services can stack protocols. For example, the Elliptics service implements both the generic storage protocol and its own specific protocol, which means that a client requesting storage service can be routed to the Elliptics service instance. That's fine, because stacking allows the client to work with the Elliptics instance without even knowing the service-specific protocol details — protocol messages have the same ``MessageID``s no matter what service implement the given protocol and whether it uses protocol stacking or not.
 
