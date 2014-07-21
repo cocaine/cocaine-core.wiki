@@ -8,7 +8,7 @@ Service
 
 Service is an **actor**, an RPC-enabled piece of code, which accepts a certain set of messages. Technically speaking, each service dispatches a service **protocol** — that is, a list of methods and their respective ``MessageID``s you can call by sending messages to the service just after a connection has been established. This protocol description can be dynamically obtained (along with other stuff) by resolving a service name via the **locator**.
 
-> The important part here is that, in line with the actor model, //the client is an actor too//. So, after you've sent a message to a service to do something for you, it responds by sending messages as well. But unlike server-side services with service-specific protocols, every client dispatches the streaming service protocol.
+> The important part here is that, in line with the actor model, the client is an actor too. So, after you've sent a message to a service to do something for you, it responds by sending messages as well. But unlike server-side services with service-specific protocols, every client dispatches the streaming service protocol, mostly for backward compatibility and ease of use.
 
 Each connection between a client and a service is multiplexed using ``ChannelID``s, and both ends of a given channel dispatch some specific, possibly different, protocols. For example, the usual session between a client and a service goes as follows:
   - A client connects to some service and picks any channel at random (for example, channel #1), because all of them are not used in the beginning. Initially the service side of a channel dispatches the service-specific protocol, and the client side dispatches the streaming protocol.
