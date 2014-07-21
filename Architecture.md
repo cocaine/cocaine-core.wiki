@@ -6,7 +6,7 @@ The central part of the Cocaine architecture is the **node**. Each node is a ``c
 Service
 -------
 
-Service is an **actor**, an RPC-enabled piece of code, which accepts a certain set of messages. Technically speaking, each service dispatches a service **protocol** — that is, a list of methods and their respective ``MessageID``s you can call by sending messages to the service just after a connection has been established. This protocol description can be dynamically obtained (along with other stuff) by resolving a service name via the **locator**.
+Service is an **actor**, an RPC-enabled piece of code, which accepts a certain set of messages. Technically speaking, each service dispatches a service **protocol** — that is, a list of methods and their respective ``SlotID``s you can call by sending messages to the service just after a connection has been established. This protocol description can be dynamically obtained (along with other stuff) by resolving a service name via the **locator**.
 
 > The important part here is that, in line with the actor model, the client is an actor too. So, after you've sent a message to a service to do something for you, it responds by sending messages as well. But unlike server-side services with service-specific protocols, every client dispatches the streaming service protocol, mostly for backward compatibility and ease of use.
 
@@ -34,7 +34,7 @@ So, a client should perform the following steps to connect to the requested serv
   - Receive a ``Choke`` message indicating that the request has been completed.
   - Connect to the specified endpoint and work with the requested service.
 
-Services can stack protocols. For example, the Elliptics service implements both the generic storage protocol and its own specific protocol, which means that a client requesting storage service can be routed to the Elliptics service instance. That's fine, because stacking allows the client to work with the Elliptics instance without even knowing the service-specific protocol details — protocol messages have the same ``MessageID``s no matter what service implement the given protocol and whether it uses protocol stacking or not.
+Services can stack protocols. For example, the Elliptics service implements both the generic storage protocol and its own specific protocol, which means that a client requesting storage service can be routed to the Elliptics service instance. That's fine, because stacking allows the client to work with the Elliptics instance without even knowing the service-specific protocol details — protocol messages have the same ``SlotID``s no matter what service implement the given protocol and whether it uses protocol stacking or not.
 
 Gateway
 -------
