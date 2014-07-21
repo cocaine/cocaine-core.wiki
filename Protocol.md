@@ -20,13 +20,13 @@ Tuple is a slot-specific payload.
 Locator protocol
 ----------------
 
-I'll explain the messaging in detail using the Locator protocol, which is one of the key protocols to know when using the Cocaine Services. This service has a public slot named %%resolve%%, which searches for a specified service name and returns you the information about it, if available. This slot's payload tuple is as follows:
+I'll explain the messaging in detail using the Locator protocol, which is one of the key protocols to know when using the Cocaine Services. This service has a public slot named ``resolve``, which searches for a specified service name and returns you the information about it, if available. This slot's payload tuple is as follows:
 
     0, Resolve    ::= (<String>)
 
 Every call results in a typed stream, which yields you response chunks and errors and is always closed in the end. Stream is implemented as a protocol, too:
 
-    0, Chunk      ::= <Tuple>
+    0, Chunk      ::= <Object>
     1, Error      ::= (<Number>, <String>)
     2, Choke      ::= ()
 
