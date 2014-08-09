@@ -11,4 +11,4 @@ User's Manual
 
 * [Building](wiki/building) the Cocaine Core from sources.
 * App [manifests](wiki/manifest) and [profiles](wiki/profile)
-* [Docker isolation](wiki/docker)
+* [Docker isolation](https://github.com/cocaine/cocaine-plugins/issues/36)
