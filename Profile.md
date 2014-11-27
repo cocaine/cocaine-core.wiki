@@ -15,7 +15,7 @@ Limits
 ------
 
   * ``concurrency``, default: 10, **positive**, the maximum number of simultaneous sessions on a single slave.
-  * ``crashlog_limit``, default: 50, **non-negative**, the maximum number of standard output lines to keep during the slave life; these lines are kept in a ring buffer and would be dumped into the core storage if the given slave crashes or times out.
+  * ``crashlog-limit``, default: 50, **non-negative**, the maximum number of standard output lines to keep during the slave life; these lines are kept in a ring buffer and would be dumped into the core storage if the given slave crashes or times out.
   * ``grow-threshold``, **positive**, pool growth slowdown coefficient; the effective pool size is calculated as min(pool-limit, max(1, queue_size / grow_threshold))
   * ``pool-limit``, default: 10, **positive**, maximum number of active slaves.
   * ``queue-limit``, default: 100, **positive**, maximum length of the queue.
