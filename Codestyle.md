@@ -62,7 +62,7 @@ public:
         void
         sell() {
             if(get_country_code() == COUNTRY_USA) {
-                return do_sell(this);
+                return do_sell(*this);
             }
 
             BOOST_ASSERT_MSG(false, "selling firearms is a bad idea, man!"); 
