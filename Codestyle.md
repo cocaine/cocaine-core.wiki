@@ -8,7 +8,7 @@ If you are planning to submit a pull request or write a plugin for Cocaine, then
 C++11
 -----
 
-We use C++11 features, but our bottom level support for compilers and toolchains is GCC 4.4 on Ubuntu Lucid, so consult with [C++11 support in GCC](http://gcc.gnu.org/projects/cxx0x.html) page first to find out if the feature you want to use is supported in our environments.
+We use C++11 features, but our bottom level support for compilers and toolchains is GCC 4.6 on Ubuntu Precise, so consult with [C++11 support in GCC](http://gcc.gnu.org/projects/cxx0x.html) page first to find out if the feature you want to use is supported in our environments.
 
 External dependencies
 ---------------------
@@ -49,7 +49,11 @@ public:
     template<typename... T>
     void
     burn_all_humans(T&&... humans) {
-        // ...
+        try {
+            auto human_furnace = prepare_human_furnace();
+        } catch(const human_furnace_error& e) {
+            std::cout << "Unable to ignite the human furnace!" << std::endl;
+        }
     }
 
     struct part_t:
@@ -57,6 +61,10 @@ public:
     {
         void
         sell() {
+            if(get_country_code() == COUNTRY_USA) {
+                return do_sell(this);
+            }
+
             BOOST_ASSERT_MSG(false, "selling firearms is a bad idea, man!"); 
         }
     };
@@ -67,9 +75,20 @@ public:
         return aux::disassemble_impl<part_t>::apply(*this);
     }
 
+    virtual
+    auto
+    disassemble_the_other_way_around() -> std::vector<part_t> {
+        return disassemble();
+    }
+
     plasma_rifle_t(uint32_t ammo_):
         ammo(ammo_)
     { }
+
+    virtual
+   ~plasma_rifle_t() {
+        std::terminate();
+    }
 
 public:
     static inline
