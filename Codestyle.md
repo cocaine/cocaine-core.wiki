@@ -40,13 +40,13 @@ class plasma_rifle_t {
     std::unique_ptr<ammo_t> ammo;
 
 public:
-    template<typename T>
+    template<class T>
     void
     take_aim_at(const T& target) const {
         target.prepare_to_die();
     }
 
-    template<typename... T>
+    template<class... T>
     void
     burn_all_humans(T&&... humans) {
         try {
