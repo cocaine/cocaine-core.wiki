@@ -22,6 +22,15 @@ First of all, we'll need a couple of build dependencies. There's an easy way to 
     sudo apt-get install equivs devscripts
     sudo mk-build-deps -ir
 
+Installing dependencies on Mac Os X 10.11 when using [homebrew](http://brew.sh/)
+
+    brew install boost
+    brew install cmake
+    brew install mhash
+    brew install libtool --universal
+    brew link libtool
+    brew install msgpack
+
 Building
 --------
 
